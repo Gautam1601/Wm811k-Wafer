@@ -1,0 +1,29 @@
+# Core numerical / data
+numpy>=1.26
+pandas>=2.1
+pyarrow>=14.0          # parquet engine for pandas
+scipy>=1.11
+scikit-learn>=1.4
+
+# Image processing / computer vision feature engineering (W2, W3)
+opencv-python-headless>=4.9
+scikit-image>=0.22
+
+# Reporting (W-reports)
+matplotlib>=3.8
+
+# Config / caching / utilities
+pyyaml>=6.0
+joblib>=1.3
+
+# Dashboard
+streamlit>=1.30
+
+# Explainability — optional, degrades gracefully if absent (see README §Known gaps)
+shap>=0.44
+
+# Deep learning — optional, degrades gracefully if absent (see README §Known gaps).
+# On Linux, `pip install torch` pulls NVIDIA CUDA wheels as dependencies; that's
+# expected if you have a CUDA-capable GPU. For a CPU-only install on a
+# disk-constrained machine: `pip install torch --index-url https://download.pytorch.org/whl/cpu`
+torch>=2.2

@@ -1,0 +1,49 @@
+2026-07-16 04:51:59 | INFO     | main                     | === WM811K Platform pipeline run: demo_run ===
+2026-07-16 04:51:59 | INFO     | main                     | Config: config/config.yaml | Feature sets: config/feature_sets.yaml
+2026-07-16 04:51:59 | INFO     | main                     | Logging to: results/demo_run/logs/demo_run.log
+2026-07-16 04:52:05 | INFO     | W1_ingestion             | Loading raw pickle from data/raw/LSWMD.pkl (peak RSS before load: 106 MB)
+2026-07-16 04:52:05 | INFO     | W1_ingestion             | Loaded 300 raw rows, columns=['waferMap', 'dieSize', 'lotName', 'waferIndex', 'trianTestLabel', 'failureType'] (peak RSS after load: 109 MB)
+2026-07-16 04:52:05 | INFO     | W1_ingestion             | Freed source DataFrame (peak RSS after free: 111 MB)
+2026-07-16 04:52:05 | INFO     | W1_ingestion             | Ingestion complete: 300/300 rows valid (0 dropped). Peak RSS: 117 MB. Label distribution: {'none': 110, 'Center': 29, 'Edge-Ring': 43, 'Edge-Loc': 33, 'Loc': 34, 'Scratch': 20, 'Donut': 13, 'Random': 11, 'unlabeled': 6, 'Near-full': 1}
+2026-07-16 04:52:05 | INFO     | main                     | Peak RSS after W1: 117 MB
+2026-07-16 04:52:06 | INFO     | W2_preprocessing         | Streaming preprocessing for 300 wafers (peak RSS before: 165 MB)
+2026-07-16 04:52:06 | INFO     | W2_preprocessing         | Preprocessing complete: canonical_maps shape=(300, 64, 64) (peak RSS: 168 MB)
+2026-07-16 04:52:06 | INFO     | main                     | Peak RSS after W2: 168 MB
+2026-07-16 04:52:08 | INFO     | W3_features              | Extracting features for 300 wafers (peak RSS before: 231 MB)
+2026-07-16 04:52:08 | INFO     | W3_features              | Enabled feature groups: ['spatial_density', 'radial_profile', 'shape_descriptors', 'hu_moments', 'connected_components', 'texture_glcm', 'distance_transform', 'symmetry', 'fourier_descriptors', 'cluster_analysis', 'edge_statistics', 'failure_distribution'] (132 total features)
+2026-07-16 04:52:09 | INFO     | W3_features              |   ...300/300 wafers processed (peak RSS: 242 MB)
+2026-07-16 04:52:09 | INFO     | W3_features              | Feature extraction complete: (300, 133)
+2026-07-16 04:52:09 | INFO     | main                     | Peak RSS after W3: 242 MB
+2026-07-16 04:52:09 | INFO     | W4_feature_selection     | Feature selection over 294 labeled wafers, 132 candidate features
+2026-07-16 04:52:09 | INFO     | W4_feature_selection     | Variance filter: kept 120 / dropped 12
+2026-07-16 04:52:10 | INFO     | W4_feature_selection     | Correlation pruning (>0.97): dropped 50 redundant features
+2026-07-16 04:52:10 | INFO     | W4_feature_selection     | Feature selection complete: 132 -> 60 features
+2026-07-16 04:52:10 | INFO     | main                     | Peak RSS after W4: 246 MB
+2026-07-16 04:52:10 | WARNING  | W5_classical_ml          | Falling back to a non-stratified split: class 'Near-full' has only 1 example(s), too few for stratified splitting. This is common for rare WM811K classes like 'Near-full' — consider collecting more examples of it before drawing conclusions about that class's metrics.
+2026-07-16 04:52:10 | INFO     | W5_classical_ml          | Training logistic_regression ...
+2026-07-16 04:52:10 | INFO     | W5_classical_ml          | logistic_regression: train_acc=0.9957 test_acc=0.9831 fit=0.01s
+2026-07-16 04:52:10 | INFO     | W5_classical_ml          | Training random_forest ...
+2026-07-16 04:52:11 | INFO     | W5_classical_ml          | random_forest: train_acc=0.9957 test_acc=0.9831 fit=0.40s
+2026-07-16 04:52:11 | INFO     | W5_classical_ml          | Training gradient_boosting ...
+2026-07-16 04:52:11 | INFO     | W5_classical_ml          | gradient_boosting: train_acc=0.9957 test_acc=0.9831 fit=0.64s
+2026-07-16 04:52:11 | INFO     | W5_classical_ml          | Training svm_ovo ...
+2026-07-16 04:52:12 | INFO     | W5_classical_ml          | svm_ovo: train_acc=0.9957 test_acc=0.9831 fit=0.28s
+2026-07-16 04:52:12 | INFO     | W5_classical_ml          | Classical ML training complete for 4 models
+2026-07-16 04:52:12 | INFO     | main                     | Peak RSS after W5: 255 MB
+2026-07-16 04:52:12 | WARNING  | W6_deep_learning         | W6 skipped: PyTorch not installed. `pip install torch` to enable CNN training.
+2026-07-16 04:52:12 | INFO     | main                     | Peak RSS after W6: 255 MB
+2026-07-16 04:52:22 | INFO     | W7_explainability        | Reference model for explainability: logistic_regression
+2026-07-16 04:52:35 | INFO     | W7_explainability        | W6 did not complete — skipping Grad-CAM and learned-embedding projection.
+2026-07-16 04:52:35 | INFO     | main                     | Peak RSS after W7: 586 MB
+2026-07-16 04:52:35 | INFO     | W8_evaluation            | W6 did not produce predictions — evaluating classical models only
+2026-07-16 04:52:35 | INFO     | W8_evaluation            | logistic_regression: accuracy=0.9831 f1_macro=0.7654 roc_auc_macro=None
+2026-07-16 04:52:36 | INFO     | W8_evaluation            | random_forest: accuracy=0.9831 f1_macro=0.7704 roc_auc_macro=None
+2026-07-16 04:52:37 | INFO     | W8_evaluation            | gradient_boosting: accuracy=0.9831 f1_macro=0.7704 roc_auc_macro=None
+2026-07-16 04:52:41 | INFO     | W8_evaluation            | svm_ovo: accuracy=0.9831 f1_macro=0.7654 roc_auc_macro=None
+2026-07-16 04:52:41 | INFO     | W8_evaluation            | Evaluation complete. Best model: logistic_regression (accuracy=0.9831)
+2026-07-16 04:52:41 | INFO     | main                     | Peak RSS after W8: 586 MB
+2026-07-16 04:52:46 | INFO     | reports                  | Figure export complete: ['class_distribution', 'wafer_gallery', 'model_comparison', 'confusion_matrix', 'calibration_curve', 'feature_importance']
+2026-07-16 04:52:46 | INFO     | main                     | Peak RSS after reports: 586 MB
+2026-07-16 04:52:46 | INFO     | main                     | === Run demo_run finished (exit_code=0) ===
+2026-07-16 04:52:46 | INFO     | main                     | Manifest: results/demo_run/metadata.json
+2026-07-16 04:52:46 | INFO     | main                     | View results: streamlit run dashboard/app.py

@@ -1,0 +1,28 @@
+# =============================================================================
+# Feature group toggles
+# =============================================================================
+# src/W3_features/feature_extractor.py reads this file to decide which
+# feature families to compute and concatenate. Disabling a group here is
+# the supported way to run an ablation — no code changes required.
+# Each group corresponds 1:1 to a module in src/W3_features/.
+
+groups:
+  spatial_density: true        # src/W3_features/spatial_density.py    (13-region density map)
+  radial_profile: true         # src/W3_features/radial.py             (annular ring density profile)
+  shape_descriptors: true      # src/W3_features/shape_descriptors.py  (area, perimeter, eccentricity, solidity, ...)
+  hu_moments: true             # src/W3_features/hu_moments.py         (7 rotation/scale invariant moments)
+  connected_components: true   # src/W3_features/connected_components.py
+  texture_glcm: true           # src/W3_features/texture_glcm.py       (GLCM contrast/homogeneity/energy/correlation)
+  distance_transform: true     # src/W3_features/distance_transform.py
+  symmetry: true               # src/W3_features/symmetry.py           (horizontal/vertical/rotational symmetry scores)
+  fourier_descriptors: true    # src/W3_features/fourier_descriptors.py
+  cluster_analysis: true       # src/W3_features/cluster_features.py   (DBSCAN cluster count / concentration)
+  edge_statistics: true        # src/W3_features/edge_stats.py
+  failure_distribution: true   # computed inline in feature_extractor.py (ratios, higher moments of defect coords)
+
+# Learned (CNN) embeddings are appended separately after W6 completes —
+# see src/W7_explainability/embeddings.py — because they require a trained
+# model and are not available at W3 time. Toggled independently:
+learned_embeddings:
+  enabled: true
+  source: "wafer_cnn_small_penultimate"
